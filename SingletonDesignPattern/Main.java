@@ -6,5 +6,7 @@ public class Main {
         DBConnection dbConnection2 = DBConnection.initialDBConnection();
         System.out.println(dbConnection1.hashCode());
         System.out.println(dbConnection2.hashCode());
+        EagerInitialization eagerInitialization = EagerInitialization.getObject();
+        System.out.println(eagerInitialization.hashCode());
     }
 }

@@ -6,7 +6,13 @@ public class DBConnection {
     // Lazy initialization
     public static DBConnection initialDBConnection () {
         if (dbConnection == null) {
-            dbConnection = new DBConnection();
+
+            synchronized(DBConnection.class) {
+                
+                if(dbConnection == null) {
+                    dbConnection = new DBConnection();
+                }
+            }
         }
         return dbConnection;
     }
